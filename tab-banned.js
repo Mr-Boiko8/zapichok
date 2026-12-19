@@ -1,0 +1,2 @@
+// Запічок — прихована вкладка «Не їмо»
+function bannedV(){return `<div class="bar"><button class="g" onclick="S.tab='fridge';draw()">← До холодильника</button></div><p class="mu">Продукти звідси не потраплять у підбір страв.</p><div class="card">${S.d.banned.map(b=>`<div class="row">${esc(b.name)}<button class="g" onclick="del('banned','${b.id}')">✕</button></div>`).join('')}<input id="bn" placeholder="Продукт"><button onclick="put('banned',{id:uid(),name:$('#bn').value})">Додати</button></div>`}

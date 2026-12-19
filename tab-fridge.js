@@ -1,0 +1,6 @@
+// Запічок — вкладка «Холодильник»
+function fridge(){
+ return `<div class="bar"><button onclick="addP()">+ Додати продукти</button></div>`+CATS.map(c=>{const l=S.d.pantry.filter(p=>p.cat===c);return l.length?`<div class="card"><b>${c}</b>${l.map(p=>`<div class="row"><span>${esc(p.name)}${p.home?' 🏠':''}${p.low0?' <span class="no">закінчився</span>':''}${p.exp?` <span class="mu">до ${esc(p.exp)}</span>`:''}</span><span><button class="g" onclick="togLow('${p.id}')">закінч.</button> <button class="g" onclick="del('pantry','${p.id}')">✕</button></span></div>`).join('')}</div>`:''}).join('')+`<p class="mu"><a href="#" onclick="S.tab='banned';draw();return false">не їмо…</a></p>`}
+function addP(){modal(`<h3>Продукти</h3><input id="f1" placeholder="Назви через кому"><select id="f2">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><label><input type="checkbox" id="f3" style="width:auto"> домашнє</label><input id="f4" type="date"><button onclick="saveP()">Додати</button>`)}
+function saveP(){$('#f1').value.split(',').map(s=>s.trim()).filter(Boolean).forEach(n=>put('pantry',{id:uid(),name:n,cat:$('#f2').value,home:$('#f3').checked,exp:$('#f4').value}));modal()}
+function togLow(id){const p=S.d.pantry.find(x=>x.id===id);put('pantry',{...p,low0:!p.low0})}

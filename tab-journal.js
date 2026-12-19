@@ -1,0 +1,2 @@
+// Запічок — вкладка «Журнал»
+function journal(){const nm=u=>(S.d.members.find(x=>x.id===u)||{}).name||u;return ''+S.d.cooks.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(c=>{const r=S.d.recipes.find(x=>x.id===c.rid);return `<div class="card"><b>${esc(r?r.name:'(видалено)')}</b> <span class="mu">${c.date} · ${esc(nm(c.u))} · ${'★'.repeat(c.star)}</span><div>${esc(c.comment)}</div></div>`}).join('')||'<p class="mu">Ще нічого не готували.</p>'}

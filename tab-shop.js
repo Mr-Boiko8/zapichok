@@ -1,0 +1,13 @@
+// Запічок — вкладка «Покупки»
+const UNITS=['шт','г','кг','л','мл','банка','пачка','пучок','упаковка'];
+const qtyTxt=i=>i.q?esc(i.q)+' '+esc(i.u||''):'';
+function shop(){
+ return `<div class="bar"><button onclick="newL()">+ Новий список</button></div>`+(S.d.lists.map(l=>`<div class="card"><div class="row"><b>${esc(l.name)}</b><span class="mu">${l.items.filter(i=>!i.done).length} до купівлі</span></div>${l.items.map((i,k)=>`<div class="row it ${i.done?'dn0':''}"><label><input type="checkbox" style="width:auto" ${i.done?'checked':''} onchange="tick('${l.id}',${k})"> <span onclick="event.preventDefault();itemForm('${l.id}',${k})">${esc(i.n)}</span></label><span class="mu">${qtyTxt(i)}${price(i.n)!=null?' · '+price(i.n)+' ₴':''}</span></div>`).join('')}<div class="bar" style="margin:10px 0 0"><button class="g" onclick="itemForm('${l.id}')">+ Пункт</button><button onclick="bought('${l.id}')">Куплене → у холодильник</button><button class="g" onclick="delL('${l.id}')">Видалити список</button></div></div>`).join('')||'<p class="mu">Списків ще немає. Створіть перший або додайте відсутнє з рецепта.</p>')}
+function newL(){const n=prompt('Назва списку');if(n)put('lists',{id:uid(),name:n,items:[]})}
+function delL(id){if(confirm('Видалити список?'))del('lists',id)}
+function itemForm(lid,k){const l=S.d.lists.find(x=>x.id===lid),i=k==null?{n:'',q:'',u:'шт'}:l.items[k];
+ modal(`<h3>${k==null?'Новий пункт':'Пункт списку'}</h3><input id="i1" placeholder="Що купити" value="${esc(i.n)}"><div class="row" style="flex-wrap:nowrap"><input id="i2" inputmode="decimal" placeholder="Скільки" value="${esc(i.q)}"><select id="i3">${UNITS.map(u=>`<option ${u===(i.u||'шт')?'selected':''}>${u}</option>`).join('')}</select></div><div class="bar"><button onclick="saveI('${lid}',${k==null?-1:k})">Зберегти</button>${k==null?'':`<button class="g" onclick="delI('${lid}',${k})">Видалити</button>`}</div>`)}
+function saveI(lid,k){const l=S.d.lists.find(x=>x.id===lid),n=$('#i1').value.trim();if(!n)return;const it={...(k<0?{done:0}:l.items[k]),n,q:$('#i2').value.trim(),u:$('#i3').value};k<0?l.items.push(it):l.items[k]=it;put('lists',l);modal()}
+function delI(lid,k){const l=S.d.lists.find(x=>x.id===lid);l.items.splice(k,1);put('lists',l);modal()}
+function tick(id,k){const l=S.d.lists.find(x=>x.id===id),i=l.items[k];i.done=i.done?0:1;if(i.done){const p=prompt('Ціна, ₴ (можна пропустити)');if(p&&+p)put('prices',{id:stems(i.n).join('')||uid(),name:i.n,price:+p})}put('lists',l)}
+function bought(id){const l=S.d.lists.find(x=>x.id===id);l.items.filter(i=>i.done).forEach(i=>put('pantry',{id:uid(),name:i.n,cat:'Інше'}));l.items=l.items.filter(i=>!i.done);put('lists',l)}
