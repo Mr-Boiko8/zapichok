@@ -2,32 +2,49 @@
 <html lang="uk"><head><meta charset="utf-8">
 <title>Запічок</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#b4532a">
+<meta name="theme-color" content="#2a1f2d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Запічок">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf6ef;--sf:#fff;--tx:#2b2118;--mu:#7a6a5c;--ac:#b4532a;--ln:#eadfce}
-@media(prefers-color-scheme:dark){:root{--bg:#1c1713;--sf:#262019;--tx:#f3eadf;--mu:#a8998a;--ac:#e0824f;--ln:#3a3128}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 Georgia,serif;padding-bottom:76px}
-h1,h2,h3{margin:.3em 0}main{max-width:640px;margin:auto;padding:12px}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:0 0 10px}
+:root{--bg:#f7f1ec;--sf:#fff;--tx:#2a1f2d;--mu:#85767f;--ac:#f0a030;--on-ac:#2a1f2d;--soft:#fdecd2;--ln:#eadfd8;--ok:#2f8f5b;--no:#c0364f;--sh:0 6px 20px -8px #5b2a3f40}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1520;--sf:#2a2030;--tx:#f6ece6;--mu:#a597a0;--ac:#f5b04e;--soft:#3d2c35;--ln:#3a2f40;--ok:#58c58a;--no:#ff7b92;--sh:0 6px 20px -8px #0008}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Onest,system-ui,sans-serif;padding-bottom:96px}
+main{max-width:640px;margin:auto;padding:max(14px,env(safe-area-inset-top)) 16px 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.brand{display:flex;align-items:center;gap:6px;font:600 14px Unbounded,Onest,sans-serif;color:var(--mu)}
+.brand svg{width:18px;height:18px;fill:var(--ac)}
+h1{font:600 30px/1.1 Unbounded,Onest,sans-serif;letter-spacing:-.02em;margin:14px 0 16px}
+h2{font:600 18px Onest,sans-serif;margin:20px 0 10px}h3{font:600 20px Unbounded,Onest,sans-serif}
+a{color:var(--ac)}.mu{color:var(--mu);font-size:13px}
+.card{background:var(--sf);border-radius:20px 20px 20px 8px;padding:14px 16px;margin:0 0 12px;box-shadow:var(--sh)}
 button,input,select,textarea{font:inherit;color:inherit}
-button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px}
-button.g{background:none;color:var(--mu);border:1px solid var(--ln)}
-input,select,textarea{width:100%;padding:9px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);margin:4px 0}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0)}
-nav button{flex:1;background:none;color:var(--mu);border-radius:0;padding:12px 2px;font-size:13px}nav .on{color:var(--ac);font-weight:700}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.mu{color:var(--mu);font-size:13px}
-.chip{display:inline-block;border:1px solid var(--ln);border-radius:99px;padding:3px 10px;margin:2px;font-size:13px;background:none;color:var(--tx)}.chip.on{background:var(--ac);color:#fff}
-.st span{cursor:pointer;font-size:22px;color:var(--ln)}.st .f{color:#e8a317}
-.back{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end}.sheet{background:var(--bg);width:100%;max-height:90%;overflow:auto;padding:14px;border-radius:18px 18px 0 0}
-.ok{color:#3a8a3a}.no{color:#b33}
+button{background:var(--ac);color:var(--on-ac);border:0;border-radius:14px;padding:10px 16px;font-weight:600;cursor:pointer;transition:transform .1s}
+button:active{transform:scale(.97)}button.g{background:var(--soft);color:var(--tx);font-weight:500}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--ln);border-radius:14px;background:var(--sf);margin:5px 0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;border-radius:99px;padding:7px 14px;background:var(--sf);color:var(--tx);font-weight:500;font-size:14px;box-shadow:var(--sh)}.chip.on{background:var(--ac);color:var(--on-ac);font-weight:600}
+.dn{font-weight:600;font-size:17px}.tag{display:inline-block;background:var(--soft);border-radius:99px;padding:2px 10px;font-size:12px;margin:6px 6px 0 0}
+.st span{cursor:pointer;font-size:24px;color:var(--ln)}.st .f{color:var(--ac)}
+.ok{color:var(--ok)}.no{color:var(--no)}
+nav{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;max-width:616px;margin:auto;background:var(--sf);border-radius:26px;padding:8px;box-shadow:0 10px 30px -8px #2a1f2d55}
+nav button{display:flex;align-items:center;justify-content:center;gap:7px;height:48px;min-width:48px;padding:0 13px;border-radius:18px;background:none;color:var(--mu);font-weight:600;font-size:14px;transition:all .2s}
+nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button span{display:none}nav button.on{background:var(--ac);color:var(--on-ac)}nav button.on span{display:inline}
+.back{position:fixed;inset:0;background:#2a1f2d88;display:flex;align-items:flex-end;z-index:5}
+.sheet{background:var(--bg);width:100%;max-width:640px;margin:auto;max-height:90%;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
 </style></head><body><main id="app"></main><div id="m"></div>
+<script src="config.js"></script>
 <script>
-const API='https://script.google.com/macros/s/AKfycbz-v8qLtBH9yZ9CaxSR5WNPGOv5GkA8VmdRFT867NPNp9NWRwLvk56Lb1H_8kM6wE0HDg/exec';
 const COURSES={breakfast:'Сніданки',soup:'Перші',main:'Другі',side:'Гарніри',salad:'Салати',snack:'Закуски',bake:'Випічка',dessert:'Десерти',drink:'Напої й компоти',sauce:'Соуси й заготовки'};
 const CATS=['Спеції','Крупи й макарони','Консерви','Овочі свіжі','Овочі морожені','Овочі квашені','М\'ясо й риба','Молочне й яйця','Соуси й олії','Заготовки','Інше'];
 const BASIC=/^(сіль|перець|вода|олія)/;
@@ -41,6 +58,9 @@ const SEED=[['Борщ','soup','просте',['буряк','капуста','к
 ['Компот із сухофруктів','drink','просте',['сухофрукти','цукор','вода'],'Варіть 15 хв, настоюйте.'],
 ['Качина грудка з вишневим соусом','main','вишукане',['качка','вишня','червоне вино','мед','тимʼян'],'Обсмажте шкірою донизу, запечіть; зваріть соус із вина, вишні й меду.'],
 ['Вареники з картоплею','main','просте',['борошно','картопля','цибуля','яйця','сметана'],'Замісіть тісто, начиніть, відваріть.']];
+const FL='<svg viewBox="0 0 24 24"><path d="M12 2c1 3.5 5.5 6 5.5 11a5.5 5.5 0 01-11 0c0-2 1-3.5 2-4.5.2 1.6 1 2.5 2 2.5C10.5 8 11 5 12 2z"/></svg>';
+const IC={today:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/>',fridge:'<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M6 10h12M9.5 6v1.5M9.5 13v3"/>',dishes:'<path d="M5 4h13a1 1 0 011 1v15H6.5A1.5 1.5 0 015 18.5z"/><path d="M5 18.5V4M9 8h6"/>',shop:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 016 0V8"/>',journal:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const TT={today:'Сьогодні',fridge:'Холодильник',dishes:'Страви',shop:'Покупки',journal:'Журнал',banned:'Не їмо'};
 let S={tab:'today',course:'',u:null,d:null,q:''};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
@@ -65,27 +85,27 @@ function modal(h){$('#m').innerHTML=h?`<div class="back" onclick="if(event.targe
 function draw(){
  const a=$('#app');
  if(!S.u){const t=store();if(t){S.u=t;load();return a.innerHTML='<p class="mu">Завантаження…</p>'}
-  return a.innerHTML=`<h1>🔥 Запічок</h1><div class="card"><input id="l" placeholder="Логін"><input id="p" type="password" placeholder="Пароль"><input id="n" placeholder="Імʼя (для реєстрації)"><input id="c" placeholder="Код сімʼї (якщо приєднуєтесь)"><div class="row"><button onclick="auth('login')">Увійти</button><button class="g" onclick="auth('register')">Зареєструватись</button></div><p class="mu">Перша людина реєструється без коду і отримує код сімʼї для другої.</p></div>`}
+  return a.innerHTML=`<div class="brand" style="margin-top:40px">${FL} Запічок</div><h1>Вітаємо вдома</h1><div class="card"><input id="l" placeholder="Логін"><input id="p" type="password" placeholder="Пароль"><input id="n" placeholder="Імʼя (для реєстрації)"><input id="c" placeholder="Код сімʼї (якщо приєднуєтесь)"><div class="row"><button onclick="auth('login')">Увійти</button><button class="g" onclick="auth('register')">Зареєструватись</button></div><p class="mu">Перша людина реєструється без коду і отримує код сімʼї для другої.</p></div>`}
  if(!S.d)return a.innerHTML='<p class="mu">Завантаження…</p>';
  const T={today,fridge,dishes,shop,journal,banned:bannedV}[S.tab]();
- a.innerHTML=`<div class="row"><h1>🔥 Запічок</h1><span class="mu">${esc(S.u.family)} · код ${esc(S.u.code)} <a href="#" onclick="logout();return false">вийти</a></span></div>${T}`;
+ a.innerHTML=`<div class="top"><span class="brand">${FL} Запічок</span><span class="mu">${esc(S.u.family)} · код ${esc(S.u.code)} · <a href="#" onclick="logout();return false">вийти</a></span></div><h1>${TT[S.tab]}</h1>${T}`;
  $('nav')&&$('nav').remove();
- document.body.insertAdjacentHTML('beforeend',`<nav>${[['today','Сьогодні'],['fridge','Холодильник'],['dishes','Страви'],['shop','Покупки'],['journal','Журнал']].map(([k,v])=>`<button class="${S.tab===k?'on':''}" onclick="S.tab='${k}';draw()">${v}</button>`).join('')}</nav>`)}
+ document.body.insertAdjacentHTML('beforeend',`<nav>${[['today','Сьогодні'],['fridge','Холодильник'],['dishes','Страви'],['shop','Покупки'],['journal','Журнал']].map(([k,v])=>`<button class="${(S.tab===k||(S.tab==='banned'&&k==='fridge'))?'on':''}" aria-label="${v}" onclick="S.tab='${k}';draw();scrollTo(0,0)"><svg viewBox="0 0 24 24">${IC[k]}</svg><span>${v}</span></button>`).join('')}</nav>`)}
 async function auth(a){try{const r=await api({a,login:$('#l').value,password:$('#p').value,name:$('#n').value,code:$('#c').value,family:'Сімʼя '+($('#n').value||'')});localStorage.setItem('zp',JSON.stringify(r));S.u=r;load()}catch(e){alert(e.message)}}
 function logout(){localStorage.removeItem('zp');S.u=S.d=null;$('nav')&&$('nav').remove();draw()}
-function dishCard(r,extra=''){const m=mark(r.id);return `<div class="card"><div class="row"><b onclick="openR('${r.id}')">${esc(r.name)}</b><span class="mu">${esc(COURSES[r.course]||'')} · ${esc(r.tag||'')} · ${cost(r)}</span></div>${extra}<div class="mu">${m}</div></div>`}
+function dishCard(r,extra=''){const m=mark(r.id);return `<div class="card"><div class="row"><span class="dn" onclick="openR('${r.id}')" style="cursor:pointer">${esc(r.name)}</span><span class="mu">${cost(r)}</span></div><span class="tag">${esc(COURSES[r.course]||'')}</span><span class="tag">${esc(r.tag||'')}</span>${extra}<div class="mu">${m}</div></div>`}
 function mark(id){return S.d.marks.filter(m=>m.rid===id).map(m=>{const n=(S.d.members.find(x=>x.id===m.u)||{}).name||m.u;return m.kind==='never'?`${esc(n)}: ніколи`:`${esc(n)}: ${m.kind==='want'?'хочу':'оцінка'} ${'★'.repeat(m.star)}`}).join(' · ')}
 function today(){
  const ok=[],near=[];S.d.recipes.filter(r=>!S.d.marks.some(m=>m.rid===r.id&&m.kind==='never')&&!r.ing.some(banned)).forEach(r=>{const m=miss(r).length;m===0?ok.push(r):m<=2&&near.push(r)});
  return `<h2>Можна готувати зараз</h2>${ok.map(r=>dishCard(r)).join('')||'<p class="mu">Додайте продукти у холодильник.</p>'}<h2>Не вистачає 1–2 продуктів</h2>${near.map(r=>dishCard(r,`<div class="no">докупити: ${esc(miss(r).join(', '))}</div>`)).join('')||'<p class="mu">Поки нічого.</p>'}`}
 function fridge(){
- return `<div class="row"><h2>Холодильник</h2><button onclick="addP()">+ Додати</button></div>`+CATS.map(c=>{const l=S.d.pantry.filter(p=>p.cat===c);return l.length?`<div class="card"><b>${c}</b>${l.map(p=>`<div class="row"><span>${esc(p.name)}${p.home?' 🏠':''}${p.low0?' <span class="no">закінчився</span>':''}${p.exp?` <span class="mu">до ${esc(p.exp)}</span>`:''}</span><span><button class="g" onclick="togLow('${p.id}')">закінч.</button> <button class="g" onclick="del('pantry','${p.id}')">✕</button></span></div>`).join('')}</div>`:''}).join('')+`<p class="mu"><a href="#" onclick="S.tab='banned';draw();return false">не їмо…</a></p>`}
+ return `<div class="bar"><button onclick="addP()">+ Додати продукти</button></div>`+CATS.map(c=>{const l=S.d.pantry.filter(p=>p.cat===c);return l.length?`<div class="card"><b>${c}</b>${l.map(p=>`<div class="row"><span>${esc(p.name)}${p.home?' 🏠':''}${p.low0?' <span class="no">закінчився</span>':''}${p.exp?` <span class="mu">до ${esc(p.exp)}</span>`:''}</span><span><button class="g" onclick="togLow('${p.id}')">закінч.</button> <button class="g" onclick="del('pantry','${p.id}')">✕</button></span></div>`).join('')}</div>`:''}).join('')+`<p class="mu"><a href="#" onclick="S.tab='banned';draw();return false">не їмо…</a></p>`}
 function addP(){modal(`<h3>Продукти</h3><input id="f1" placeholder="Назви через кому"><select id="f2">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><label><input type="checkbox" id="f3" style="width:auto"> домашнє</label><input id="f4" type="date"><button onclick="saveP()">Додати</button>`)}
 function saveP(){$('#f1').value.split(',').map(s=>s.trim()).filter(Boolean).forEach(n=>put('pantry',{id:uid(),name:n,cat:$('#f2').value,home:$('#f3').checked,exp:$('#f4').value}));modal()}
 function togLow(id){const p=S.d.pantry.find(x=>x.id===id);put('pantry',{...p,low0:!p.low0})}
 function dishes(){
  const l=S.d.recipes.filter(r=>(!S.course||r.course===S.course)&&r.name.toLowerCase().includes(S.q.toLowerCase()));
- return `<div class="row"><h2>Страви</h2><span><button class="g" onclick="seed()">+ стартові</button> <button onclick="recForm()">+ Рецепт</button></span></div><input placeholder="Пошук" value="${esc(S.q)}" oninput="S.q=this.value;draw();this.focus()"><div>${Object.entries({'':'Усі',...COURSES}).map(([k,v])=>`<button class="chip ${S.course===k?'on':''}" onclick="S.course='${k}';draw()">${v}</button>`).join('')}</div>`+l.map(r=>dishCard(r)).join('')}
+ return `<div class="bar"><button onclick="recForm()">+ Рецепт</button><button class="g" onclick="seed()">Стартові рецепти</button></div><input placeholder="Пошук" value="${esc(S.q)}" oninput="S.q=this.value;draw();this.focus()"><div class="chips">${Object.entries({'':'Усі',...COURSES}).map(([k,v])=>`<button class="chip ${S.course===k?'on':''}" onclick="S.course='${k}';draw()">${v}</button>`).join('')}</div>`+l.map(r=>dishCard(r)).join('')}
 function seed(){SEED.forEach(([name,course,tag,ing,steps])=>{if(!S.d.recipes.some(r=>r.name===name))put('recipes',{id:uid(),name,course,tag,ing,steps})})}
 function recForm(){modal(`<h3>Новий рецепт</h3><input id="r1" placeholder="Назва"><select id="r2">${Object.entries(COURSES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><select id="r3"><option>просте</option><option>вишукане</option><option>святкове</option><option>швидке</option></select><textarea id="r4" rows="4" placeholder="Інгредієнти, кожен з нового рядка"></textarea><textarea id="r5" rows="4" placeholder="Кроки"></textarea><button onclick="saveR()">Зберегти</button>`)}
 function saveR(){put('recipes',{id:uid(),name:$('#r1').value,course:$('#r2').value,tag:$('#r3').value,ing:$('#r4').value.split('\n').map(s=>s.trim()).filter(Boolean),steps:$('#r5').value});modal()}
@@ -98,13 +118,13 @@ function setM(rid,kind,star){put('marks',{id:rid+'_'+S.d.me,rid,u:S.d.me,kind,st
 function cook(rid,star){put('cooks',{id:uid(),rid,u:S.d.me,date:new Date().toISOString().slice(0,10),star,comment:$('#ck').value});setM(rid,'rate',star);modal()}
 function toList(rid){const ms=miss(S.d.recipes.find(r=>r.id===rid));modal(`<h3>У який список?</h3>${S.d.lists.map(l=>`<button class="chip" onclick="addTo('${l.id}',${JSON.stringify(ms).replace(/"/g,'&quot;')})">${esc(l.name)}</button>`).join('')}<input id="nl" placeholder="або новий список"><button onclick="addTo(null,${JSON.stringify(ms).replace(/"/g,'&quot;')})">Створити</button>`)}
 function addTo(id,items){let l=id?S.d.lists.find(x=>x.id===id):{id:uid(),name:$('#nl').value||'Покупки',items:[]};items.forEach(n=>{if(!l.items.some(i=>i.n===n))l.items.push({n,done:0})});put('lists',l);modal()}
-function shop(){return `<div class="row"><h2>Покупки</h2><button onclick="newL()">+ Список</button></div>`+S.d.lists.map(l=>`<div class="card"><div class="row"><b>${esc(l.name)}</b><button class="g" onclick="del('lists','${l.id}')">✕</button></div>${l.items.map((i,k)=>`<div class="row"><label><input type="checkbox" style="width:auto" ${i.done?'checked':''} onchange="tick('${l.id}',${k})"> ${esc(i.n)}</label><span class="mu">${price(i.n)!=null?price(i.n)+' ₴':'—'}</span></div>`).join('')}<div class="row"><button class="g" onclick="addI('${l.id}')">+ пункт</button><button onclick="bought('${l.id}')">Куплене → у холодильник</button></div></div>`).join('')}
+function shop(){return `<div class="bar"><button onclick="newL()">+ Новий список</button></div>`+S.d.lists.map(l=>`<div class="card"><div class="row"><b>${esc(l.name)}</b><button class="g" onclick="del('lists','${l.id}')">✕</button></div>${l.items.map((i,k)=>`<div class="row"><label><input type="checkbox" style="width:auto" ${i.done?'checked':''} onchange="tick('${l.id}',${k})"> ${esc(i.n)}</label><span class="mu">${price(i.n)!=null?price(i.n)+' ₴':'—'}</span></div>`).join('')}<div class="row"><button class="g" onclick="addI('${l.id}')">+ пункт</button><button onclick="bought('${l.id}')">Куплене → у холодильник</button></div></div>`).join('')}
 function newL(){const n=prompt('Назва списку');if(n)put('lists',{id:uid(),name:n,items:[]})}
 function addI(id){const n=prompt('Що купити?');if(!n)return;const l=S.d.lists.find(x=>x.id===id);l.items.push({n,done:0});put('lists',l)}
 function tick(id,k){const l=S.d.lists.find(x=>x.id===id),i=l.items[k];i.done=i.done?0:1;if(i.done){const p=prompt('Ціна, ₴ (можна пропустити)');if(p&&+p)put('prices',{id:stems(i.n).join('')||uid(),name:i.n,price:+p})}put('lists',l)}
 function bought(id){const l=S.d.lists.find(x=>x.id===id);l.items.filter(i=>i.done).forEach(i=>put('pantry',{id:uid(),name:i.n,cat:'Інше'}));l.items=l.items.filter(i=>!i.done);put('lists',l)}
-function journal(){const nm=u=>(S.d.members.find(x=>x.id===u)||{}).name||u;return `<h2>Журнал</h2>`+S.d.cooks.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(c=>{const r=S.d.recipes.find(x=>x.id===c.rid);return `<div class="card"><b>${esc(r?r.name:'(видалено)')}</b> <span class="mu">${c.date} · ${esc(nm(c.u))} · ${'★'.repeat(c.star)}</span><div>${esc(c.comment)}</div></div>`}).join('')||'<p class="mu">Ще нічого не готували.</p>'}
-function bannedV(){return `<div class="row"><h2>Не їмо</h2><button class="g" onclick="S.tab='fridge';draw()">← назад</button></div><div class="card">${S.d.banned.map(b=>`<div class="row">${esc(b.name)}<button class="g" onclick="del('banned','${b.id}')">✕</button></div>`).join('')}<input id="bn" placeholder="Продукт"><button onclick="put('banned',{id:uid(),name:$('#bn').value})">Додати</button></div>`}
+function journal(){const nm=u=>(S.d.members.find(x=>x.id===u)||{}).name||u;return ''+S.d.cooks.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(c=>{const r=S.d.recipes.find(x=>x.id===c.rid);return `<div class="card"><b>${esc(r?r.name:'(видалено)')}</b> <span class="mu">${c.date} · ${esc(nm(c.u))} · ${'★'.repeat(c.star)}</span><div>${esc(c.comment)}</div></div>`}).join('')||'<p class="mu">Ще нічого не готували.</p>'}
+function bannedV(){return `<div class="bar"><button class="g" onclick="S.tab='fridge';draw()">← До холодильника</button></div><p class="mu">Продукти звідси не потраплять у підбір страв.</p><div class="card">${S.d.banned.map(b=>`<div class="row">${esc(b.name)}<button class="g" onclick="del('banned','${b.id}')">✕</button></div>`).join('')}<input id="bn" placeholder="Продукт"><button onclick="put('banned',{id:uid(),name:$('#bn').value})">Додати</button></div>`}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 draw();
 </script></body></html>
