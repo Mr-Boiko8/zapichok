@@ -13,7 +13,7 @@ const store=()=>JSON.parse(localStorage.getItem('zp')||'null');
 async function api(o){
  const t=store();let r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...o,token:t&&t.token})});
  r=await r.json();if(r.error){if(r.error==='AUTH'){localStorage.removeItem('zp');S.u=null;draw()}throw new Error(r.error)}return r}
-async function load(){S.d=await api({a:'all'});S.d.rlists=S.d.rlists||[];draw()}
+async function load(){S.d=await api({a:'all'});S.d.rlists=S.d.rlists||[];S.d.recipes=mergeCat(S.d.recipes);draw()}
 async function put(c,item){const l=S.d[c],i=l.findIndex(x=>x.id===item.id);i<0?l.push(item):l[i]=item;draw();try{await api({a:'put',c,item})}catch(e){alert(e.message)}}
 async function del(c,id){S.d[c]=S.d[c].filter(x=>x.id!==id);draw();try{await api({a:'del',c,id})}catch(e){alert(e.message)}}
 /* ---- підбір ---- */
@@ -42,3 +42,11 @@ function draw(){
  document.body.insertAdjacentHTML('beforeend',`<nav>${[['today','Сьогодні'],['fridge','Холодильник'],['dishes','Рецепти'],['shop','Покупки'],['journal','Журнал']].map(([k,v])=>`<button class="${(S.tab===k||(S.tab==='banned'&&k==='fridge'))?'on':''}" aria-label="${v}" onclick="S.tab='${k}';draw();scrollTo(0,0)"><svg viewBox="0 0 24 24">${IC[k]}</svg><span>${v}</span></button>`).join('')}</nav>`)}
 async function auth(a){try{const r=await api({a,login:$('#l').value,password:$('#p').value,name:$('#n').value,code:$('#c').value,family:'Сімʼя '+($('#n').value||'')});localStorage.setItem('zp',JSON.stringify(r));S.u=r;load()}catch(e){alert(e.message)}}
 function logout(){localStorage.removeItem('zp');S.u=S.d=null;$('nav')&&$('nav').remove();draw()}
+
+// Каталог «Інші» підмішується до ваших рецептів без запису в Таблицю.
+// Старі стартові рецепти без кількостей автоматично отримують кількості.
+function mergeCat(st){
+ const names=new Set(st.map(r=>r.name)),ids=new Set(st.map(r=>r.id));
+ const out=st.map(r=>{const k=CAT_BY_NAME[r.name];return(k&&(r.ing||[]).some(i=>typeof i==='string'))?{...r,srv:k.srv,ing:k.ing,src:r.src||'other'}:r});
+ CAT_R.forEach(k=>{if(!ids.has(k.id)&&!names.has(k.name))out.push(k)});
+ return out}

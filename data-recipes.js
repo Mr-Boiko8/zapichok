@@ -53,3 +53,6 @@ const NEW=`Омлет із сиром~breakfast~швидке~2~яйця|4|шт;�
 Томатний соус~sauce~просте~4~помідори|600|г;цибуля|1|шт;часник|2|зубчик;олія оливкова|2|ст. л.;базилік|1|пучок~Тушкуйте 25 хв, збийте блендером.
 Соус тартар~sauce~швидке~4~майонез|150|г;огірки солоні|2|шт;часник|1|зубчик;кріп|1|пучок~Дрібно наріжте, змішайте.`;
 NEW.split('\n').forEach(l=>{const[a,b,c,d,e,f]=l.split('~');CATALOG.push([a,b,c,+d,e,f])});
+const hash=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
+const CAT_R=CATALOG.map(([name,course,tag,srv,ing,steps])=>({id:'c_'+hash(name),name,course,tag,srv,steps,src:'other',virt:1,ing:ing.split(';').map(x=>{const[n,q,u]=x.split('|');return{n,q,u}})}));
+const CAT_BY_NAME=Object.fromEntries(CAT_R.map(r=>[r.name,r]));
