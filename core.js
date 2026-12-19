@@ -22,10 +22,13 @@ const stems=n=>n.split(/[^а-яіїєґa-z]+/i).filter(w=>w.length>2&&!/^(сві
 const has=n=>{if(BASIC.test(n))return 1;const s=stems(n);return S.d.pantry.some(p=>!p.low0&&stems(p.name).some(x=>s.includes(x)))};
 const banned=n=>S.d.banned.some(b=>stems(b.name).some(x=>stems(n).includes(x)));
 const price=n=>{const s=stems(n);const p=S.d.prices.find(p=>stems(p.name).some(x=>s.includes(x)));return p?+p.price:null};
-const cost=r=>{let t=0,k=0;r.ing.forEach(i=>{const p=price(i);if(p!=null){t+=p;k++}});return k?'≈'+t.toFixed(0)+' ₴'+(k<r.ing.length?'+':''):'—'};
-const miss=r=>r.ing.filter(i=>!has(i));
+const cost=r=>{let t=0,k=0;r.ing.forEach(i=>{const p=price(ingN(i));if(p!=null){t+=p;k++}});return k?'≈'+t.toFixed(0)+' ₴'+(k<r.ing.length?'+':''):'—'};
+const UNITS=['шт','г','кг','л','мл','банка','пачка','пучок','порція','склянка','ст. л.','ч. л.','зубчик'];
+const ingN=i=>typeof i==='string'?i:i.n,qt=o=>o&&o.q?(o.q+' '+(o.u||'')).trim():'';
+const unitSel=(id,u,cl)=>`<select id="${id}" class="${cl||''}">${UNITS.map(x=>`<option ${x===(u||'шт')?'selected':''}>${x}</option>`).join('')}</select>`;
+const miss=r=>r.ing.filter(i=>!has(ingN(i)));
 /* ---- UI ---- */
-function stars(n,on){return `<span class="st">${[1,2,3,4,5].map(i=>`<span class="${i<=n?'f':''}" onclick="${on}(${i})">★</span>`).join('')}</span>`}
+function stars(n,on){return `<span class="st">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=n?'f':''}" aria-label="${i}" onclick="${on}${i})">★</button>`).join('')}</span>`}
 function modal(h){$('#m').innerHTML=h?`<div class="back" onclick="if(event.target===this)modal()"><div class="sheet">${h}</div></div>`:''}
 function draw(){
  const a=$('#app');if(!S.u||!S.d)$('#hd').innerHTML='';
