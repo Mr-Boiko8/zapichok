@@ -29,7 +29,7 @@ const unitSel=(id,u,cl)=>`<select id="${id}" class="${cl||''}">${UNITS.map(x=>`<
 const miss=r=>r.ing.filter(i=>!has(ingN(i)));
 /* ---- UI ---- */
 function stars(n,on){return `<span class="st">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=n?'f':''}" aria-label="${i}" onclick="${on}${i})">★</button>`).join('')}</span>`}
-function modal(h){$('#m').innerHTML=h?`<div class="back" onclick="if(event.target===this)modal()"><div class="sheet">${h}</div></div>`:''}
+function modal(h){$('#m').innerHTML=h?`<div class="back" onclick="if(event.target===this)modal()"><div class="sheet"><button class="x" aria-label="Закрити" onclick="modal()"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button>${h}</div></div>`:'';document.body.style.overflow=h?'hidden':''}
 function draw(){
  const a=$('#app');if(!S.u||!S.d)$('#hd').innerHTML='';
  if(!S.u){const t=store();if(t){S.u=t;load();return a.innerHTML='<p class="mu">Завантаження…</p>'}
