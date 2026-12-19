@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Запічок</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Запічок">
+<style>
+:root{--bg:#fbf6ef;--sf:#fff;--tx:#2b2118;--mu:#7a6a5c;--ac:#b4532a;--ln:#eadfce}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1713;--sf:#262019;--tx:#f3eadf;--mu:#a8998a;--ac:#e0824f;--ln:#3a3128}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 Georgia,serif;padding-bottom:76px}
+h1,h2,h3{margin:.3em 0}main{max-width:640px;margin:auto;padding:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:0 0 10px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px}
+button.g{background:none;color:var(--mu);border:1px solid var(--ln)}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);margin:4px 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;background:none;color:var(--mu);border-radius:0;padding:12px 2px;font-size:13px}nav .on{color:var(--ac);font-weight:700}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.mu{color:var(--mu);font-size:13px}
+.chip{display:inline-block;border:1px solid var(--ln);border-radius:99px;padding:3px 10px;margin:2px;font-size:13px;background:none;color:var(--tx)}.chip.on{background:var(--ac);color:#fff}
+.st span{cursor:pointer;font-size:22px;color:var(--ln)}.st .f{color:#e8a317}
+.back{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end}.sheet{background:var(--bg);width:100%;max-height:90%;overflow:auto;padding:14px;border-radius:18px 18px 0 0}
+.ok{color:#3a8a3a}.no{color:#b33}
+</style></head><body><main id="app"></main><div id="m"></div>
+<script>
+const API='ВСТАВТЕ_URL_ВЕБ-ЗАСТОСУНКУ_APPS_SCRIPT';
+const COURSES={breakfast:'Сніданки',soup:'Перші',main:'Другі',side:'Гарніри',salad:'Салати',snack:'Закуски',bake:'Випічка',dessert:'Десерти',drink:'Напої й компоти',sauce:'Соуси й заготовки'};
+const CATS=['Спеції','Крупи й макарони','Консерви','Овочі свіжі','Овочі морожені','Овочі квашені','М\'ясо й риба','Молочне й яйця','Соуси й олії','Заготовки','Інше'];
+const BASIC=/^(сіль|перець|вода|олія)/;
+const SEED=[['Борщ','soup','просте',['буряк','капуста','картопля','морква','цибуля','м\'ясо','томатна паста'],'Зваріть бульйон, додайте овочі, у кінці засмажку з буряка й томатної пасти.'],
+['Гречка з грибами','side','просте',['гречка','гриби','цибуля','масло вершкове'],'Відваріть гречку, обсмажте гриби з цибулею, змішайте.'],
+['Сирники','breakfast','просте',['сир кисломолочний','яйця','борошно','цукор','сметана'],'Змішайте, сформуйте, смажте до золота.'],
+['Шакшука','breakfast','швидке',['яйця','помідори','болгарський перець','цибуля','паприка'],'Тушкуйте овочі з паприкою, влийте яйця, накрийте на 5 хв.'],
+['Оливʼє','salad','святкове',['картопля','морква','яйця','огірки солоні','горошок консервований','ковбаса','майонез'],'Наріжте кубиками, заправте майонезом.'],
+['Паста карбонара','main','вишукане',['спагеті','бекон','яйця','сир твердий','чорний перець'],'Обсмажте бекон, змішайте з гарячою пастою й яйцями з сиром.'],
+['Деруни','main','просте',['картопля','цибуля','яйця','борошно','сметана'],'Натріть картоплю, змішайте, смажте оладки.'],
+['Компот із сухофруктів','drink','просте',['сухофрукти','цукор','вода'],'Варіть 15 хв, настоюйте.'],
+['Качина грудка з вишневим соусом','main','вишукане',['качка','вишня','червоне вино','мед','тимʼян'],'Обсмажте шкірою донизу, запечіть; зваріть соус із вина, вишні й меду.'],
+['Вареники з картоплею','main','просте',['борошно','картопля','цибуля','яйця','сметана'],'Замісіть тісто, начиніть, відваріть.']];
+let S={tab:'today',course:'',u:null,d:null,q:''};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const store=()=>JSON.parse(localStorage.getItem('zp')||'null');
+async function api(o){
+ const t=store();let r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...o,token:t&&t.token})});
+ r=await r.json();if(r.error){if(r.error==='AUTH'){localStorage.removeItem('zp');S.u=null;draw()}throw new Error(r.error)}return r}
+async function load(){S.d=await api({a:'all'});draw()}
+async function put(c,item){const l=S.d[c],i=l.findIndex(x=>x.id===item.id);i<0?l.push(item):l[i]=item;draw();try{await api({a:'put',c,item})}catch(e){alert(e.message)}}
+async function del(c,id){S.d[c]=S.d[c].filter(x=>x.id!==id);draw();try{await api({a:'del',c,id})}catch(e){alert(e.message)}}
+/* ---- підбір ---- */
+const stem=w=>w.toLowerCase().replace(/[’'ʼ]/g,'').slice(0,5);
+const stems=n=>n.split(/[^а-яіїєґa-z]+/i).filter(w=>w.length>2&&!/^(свіж|морож|квашен)/i.test(w)).map(stem);
+const has=n=>{if(BASIC.test(n))return 1;const s=stems(n);return S.d.pantry.some(p=>!p.low0&&stems(p.name).some(x=>s.includes(x)))};
+const banned=n=>S.d.banned.some(b=>stems(b.name).some(x=>stems(n).includes(x)));
+const price=n=>{const s=stems(n);const p=S.d.prices.find(p=>stems(p.name).some(x=>s.includes(x)));return p?+p.price:null};
+const cost=r=>{let t=0,k=0;r.ing.forEach(i=>{const p=price(i);if(p!=null){t+=p;k++}});return k?'≈'+t.toFixed(0)+' ₴'+(k<r.ing.length?'+':''):'—'};
+const miss=r=>r.ing.filter(i=>!has(i));
+/* ---- UI ---- */
+function stars(n,on){return `<span class="st">${[1,2,3,4,5].map(i=>`<span class="${i<=n?'f':''}" onclick="${on}(${i})">★</span>`).join('')}</span>`}
+function modal(h){$('#m').innerHTML=h?`<div class="back" onclick="if(event.target===this)modal()"><div class="sheet">${h}</div></div>`:''}
+function draw(){
+ const a=$('#app');
+ if(!S.u){const t=store();if(t){S.u=t;load();return a.innerHTML='<p class="mu">Завантаження…</p>'}
+  return a.innerHTML=`<h1>🔥 Запічок</h1><div class="card"><input id="l" placeholder="Логін"><input id="p" type="password" placeholder="Пароль"><input id="n" placeholder="Імʼя (для реєстрації)"><input id="c" placeholder="Код сімʼї (якщо приєднуєтесь)"><div class="row"><button onclick="auth('login')">Увійти</button><button class="g" onclick="auth('register')">Зареєструватись</button></div><p class="mu">Перша людина реєструється без коду і отримує код сімʼї для другої.</p></div>`}
+ if(!S.d)return a.innerHTML='<p class="mu">Завантаження…</p>';
+ const T={today,fridge,dishes,shop,journal,banned:bannedV}[S.tab]();
+ a.innerHTML=`<div class="row"><h1>🔥 Запічок</h1><span class="mu">${esc(S.u.family)} · код ${esc(S.u.code)} <a href="#" onclick="logout();return false">вийти</a></span></div>${T}`;
+ $('nav')&&$('nav').remove();
+ document.body.insertAdjacentHTML('beforeend',`<nav>${[['today','Сьогодні'],['fridge','Холодильник'],['dishes','Страви'],['shop','Покупки'],['journal','Журнал']].map(([k,v])=>`<button class="${S.tab===k?'on':''}" onclick="S.tab='${k}';draw()">${v}</button>`).join('')}</nav>`)}
+async function auth(a){try{const r=await api({a,login:$('#l').value,password:$('#p').value,name:$('#n').value,code:$('#c').value,family:'Сімʼя '+($('#n').value||'')});localStorage.setItem('zp',JSON.stringify(r));S.u=r;load()}catch(e){alert(e.message)}}
+function logout(){localStorage.removeItem('zp');S.u=S.d=null;$('nav')&&$('nav').remove();draw()}
+function dishCard(r,extra=''){const m=mark(r.id);return `<div class="card"><div class="row"><b onclick="openR('${r.id}')">${esc(r.name)}</b><span class="mu">${esc(COURSES[r.course]||'')} · ${esc(r.tag||'')} · ${cost(r)}</span></div>${extra}<div class="mu">${m}</div></div>`}
+function mark(id){return S.d.marks.filter(m=>m.rid===id).map(m=>{const n=(S.d.members.find(x=>x.id===m.u)||{}).name||m.u;return m.kind==='never'?`${esc(n)}: ніколи`:`${esc(n)}: ${m.kind==='want'?'хочу':'оцінка'} ${'★'.repeat(m.star)}`}).join(' · ')}
+function today(){
+ const ok=[],near=[];S.d.recipes.filter(r=>!S.d.marks.some(m=>m.rid===r.id&&m.kind==='never')&&!r.ing.some(banned)).forEach(r=>{const m=miss(r).length;m===0?ok.push(r):m<=2&&near.push(r)});
+ return `<h2>Можна готувати зараз</h2>${ok.map(r=>dishCard(r)).join('')||'<p class="mu">Додайте продукти у холодильник.</p>'}<h2>Не вистачає 1–2 продуктів</h2>${near.map(r=>dishCard(r,`<div class="no">докупити: ${esc(miss(r).join(', '))}</div>`)).join('')||'<p class="mu">Поки нічого.</p>'}`}
+function fridge(){
+ return `<div class="row"><h2>Холодильник</h2><button onclick="addP()">+ Додати</button></div>`+CATS.map(c=>{const l=S.d.pantry.filter(p=>p.cat===c);return l.length?`<div class="card"><b>${c}</b>${l.map(p=>`<div class="row"><span>${esc(p.name)}${p.home?' 🏠':''}${p.low0?' <span class="no">закінчився</span>':''}${p.exp?` <span class="mu">до ${esc(p.exp)}</span>`:''}</span><span><button class="g" onclick="togLow('${p.id}')">закінч.</button> <button class="g" onclick="del('pantry','${p.id}')">✕</button></span></div>`).join('')}</div>`:''}).join('')+`<p class="mu"><a href="#" onclick="S.tab='banned';draw();return false">не їмо…</a></p>`}
+function addP(){modal(`<h3>Продукти</h3><input id="f1" placeholder="Назви через кому"><select id="f2">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><label><input type="checkbox" id="f3" style="width:auto"> домашнє</label><input id="f4" type="date"><button onclick="saveP()">Додати</button>`)}
+function saveP(){$('#f1').value.split(',').map(s=>s.trim()).filter(Boolean).forEach(n=>put('pantry',{id:uid(),name:n,cat:$('#f2').value,home:$('#f3').checked,exp:$('#f4').value}));modal()}
+function togLow(id){const p=S.d.pantry.find(x=>x.id===id);put('pantry',{...p,low0:!p.low0})}
+function dishes(){
+ const l=S.d.recipes.filter(r=>(!S.course||r.course===S.course)&&r.name.toLowerCase().includes(S.q.toLowerCase()));
+ return `<div class="row"><h2>Страви</h2><span><button class="g" onclick="seed()">+ стартові</button> <button onclick="recForm()">+ Рецепт</button></span></div><input placeholder="Пошук" value="${esc(S.q)}" oninput="S.q=this.value;draw();this.focus()"><div>${Object.entries({'':'Усі',...COURSES}).map(([k,v])=>`<button class="chip ${S.course===k?'on':''}" onclick="S.course='${k}';draw()">${v}</button>`).join('')}</div>`+l.map(r=>dishCard(r)).join('')}
+function seed(){SEED.forEach(([name,course,tag,ing,steps])=>{if(!S.d.recipes.some(r=>r.name===name))put('recipes',{id:uid(),name,course,tag,ing,steps})})}
+function recForm(){modal(`<h3>Новий рецепт</h3><input id="r1" placeholder="Назва"><select id="r2">${Object.entries(COURSES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><select id="r3"><option>просте</option><option>вишукане</option><option>святкове</option><option>швидке</option></select><textarea id="r4" rows="4" placeholder="Інгредієнти, кожен з нового рядка"></textarea><textarea id="r5" rows="4" placeholder="Кроки"></textarea><button onclick="saveR()">Зберегти</button>`)}
+function saveR(){put('recipes',{id:uid(),name:$('#r1').value,course:$('#r2').value,tag:$('#r3').value,ing:$('#r4').value.split('\n').map(s=>s.trim()).filter(Boolean),steps:$('#r5').value});modal()}
+function openR(id){const r=S.d.recipes.find(x=>x.id===id),me=S.u&&S.d.me,mk=S.d.marks.find(m=>m.rid===id&&m.u===me),ms=miss(r);
+ modal(`<h3>${esc(r.name)}</h3><p class="mu">${cost(r)}</p><ul>${r.ing.map(i=>`<li class="${has(i)?'ok':'no'}">${esc(i)}</li>`).join('')}</ul><p>${esc(r.steps)}</p>
+ <p>Хочу спробувати: ${stars(mk&&mk.kind==='want'?mk.star:0,`setM('${id}','want',`)}</p><p>Оцінка: ${stars(mk&&mk.kind==='rate'?mk.star:0,`setM('${id}','rate',`)}</p>
+ <div class="row"><button class="g" onclick="setM('${id}','never',1)">Ніколи не готуватимемо</button>${ms.length?`<button onclick="toList('${id}')">В список покупок (${ms.length})</button>`:''}</div>
+ <h4>Приготували</h4><input id="ck" placeholder="Коментар"><div class="row">${stars(0,`cook('${id}',`)}<span class="mu">тапніть зірку — запишу в журнал</span></div><button class="g" onclick="del('recipes','${id}');modal()">Видалити рецепт</button>`)}
+function setM(rid,kind,star){put('marks',{id:rid+'_'+S.d.me,rid,u:S.d.me,kind,star});openR(rid)}
+function cook(rid,star){put('cooks',{id:uid(),rid,u:S.d.me,date:new Date().toISOString().slice(0,10),star,comment:$('#ck').value});setM(rid,'rate',star);modal()}
+function toList(rid){const ms=miss(S.d.recipes.find(r=>r.id===rid));modal(`<h3>У який список?</h3>${S.d.lists.map(l=>`<button class="chip" onclick="addTo('${l.id}',${JSON.stringify(ms).replace(/"/g,'&quot;')})">${esc(l.name)}</button>`).join('')}<input id="nl" placeholder="або новий список"><button onclick="addTo(null,${JSON.stringify(ms).replace(/"/g,'&quot;')})">Створити</button>`)}
+function addTo(id,items){let l=id?S.d.lists.find(x=>x.id===id):{id:uid(),name:$('#nl').value||'Покупки',items:[]};items.forEach(n=>{if(!l.items.some(i=>i.n===n))l.items.push({n,done:0})});put('lists',l);modal()}
+function shop(){return `<div class="row"><h2>Покупки</h2><button onclick="newL()">+ Список</button></div>`+S.d.lists.map(l=>`<div class="card"><div class="row"><b>${esc(l.name)}</b><button class="g" onclick="del('lists','${l.id}')">✕</button></div>${l.items.map((i,k)=>`<div class="row"><label><input type="checkbox" style="width:auto" ${i.done?'checked':''} onchange="tick('${l.id}',${k})"> ${esc(i.n)}</label><span class="mu">${price(i.n)!=null?price(i.n)+' ₴':'—'}</span></div>`).join('')}<div class="row"><button class="g" onclick="addI('${l.id}')">+ пункт</button><button onclick="bought('${l.id}')">Куплене → у холодильник</button></div></div>`).join('')}
+function newL(){const n=prompt('Назва списку');if(n)put('lists',{id:uid(),name:n,items:[]})}
+function addI(id){const n=prompt('Що купити?');if(!n)return;const l=S.d.lists.find(x=>x.id===id);l.items.push({n,done:0});put('lists',l)}
+function tick(id,k){const l=S.d.lists.find(x=>x.id===id),i=l.items[k];i.done=i.done?0:1;if(i.done){const p=prompt('Ціна, ₴ (можна пропустити)');if(p&&+p)put('prices',{id:stems(i.n).join('')||uid(),name:i.n,price:+p})}put('lists',l)}
+function bought(id){const l=S.d.lists.find(x=>x.id===id);l.items.filter(i=>i.done).forEach(i=>put('pantry',{id:uid(),name:i.n,cat:'Інше'}));l.items=l.items.filter(i=>!i.done);put('lists',l)}
+function journal(){const nm=u=>(S.d.members.find(x=>x.id===u)||{}).name||u;return `<h2>Журнал</h2>`+S.d.cooks.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(c=>{const r=S.d.recipes.find(x=>x.id===c.rid);return `<div class="card"><b>${esc(r?r.name:'(видалено)')}</b> <span class="mu">${c.date} · ${esc(nm(c.u))} · ${'★'.repeat(c.star)}</span><div>${esc(c.comment)}</div></div>`}).join('')||'<p class="mu">Ще нічого не готували.</p>'}
+function bannedV(){return `<div class="row"><h2>Не їмо</h2><button class="g" onclick="S.tab='fridge';draw()">← назад</button></div><div class="card">${S.d.banned.map(b=>`<div class="row">${esc(b.name)}<button class="g" onclick="del('banned','${b.id}')">✕</button></div>`).join('')}<input id="bn" placeholder="Продукт"><button onclick="put('banned',{id:uid(),name:$('#bn').value})">Додати</button></div>`}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+draw();
+</script></body></html>
